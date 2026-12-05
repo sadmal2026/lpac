@@ -67,7 +67,13 @@ make-without-lto)
     ;;
 mingw)
     # FIXME: no criterion package available for MinGW in Debian
-    cmake "$WORKSPACE" -DSTANDALONE_MODE=ON -DCMAKE_TOOLCHAIN_FILE=./cmake/linux-mingw64.cmake -DBUILD_TESTING=OFF
+cmake "$WORKSPACE" \
+    -DSTANDALONE_MODE=ON \
+    -DLPAC_WITH_APDU_AT=ON \
+    -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF \
+    -DCMAKE_EXE_LINKER_FLAGS="-static-libgcc -static-libstdc++" \
+    -DCMAKE_TOOLCHAIN_FILE=./cmake/linux-mingw64.cmake \
+    -DBUILD_TESTING=OFF
     make -j VERBOSE=1
     #ctest --parallel --output-on-failure
     make DESTDIR="$PKGDIR" install
