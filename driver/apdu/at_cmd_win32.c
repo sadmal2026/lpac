@@ -67,7 +67,7 @@ int at_expect(struct at_userdata *userdata, char **response, const char *expecte
     int result = -1;
     HANDLE hComm = userdata->hComm;
     char *at_read_buffer = userdata->at_read_buffer;
-    DWORD *at_read_buffer_len_ptr = &userdata->at_read_buffer_len; // Use pointer for easier modification
+    size_t *at_read_buffer_len_ptr = &userdata->at_read_buffer_len; // Use pointer for easier modification
 
     if (response)
         *response = NULL;
