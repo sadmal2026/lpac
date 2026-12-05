@@ -4,6 +4,9 @@
 #include <lpac/utils.h>
 
 #include <inttypes.h>
+#if defined(_WIN32)
+#include <windows.h>
+#endif
 
 #define AT_BUFFER_SIZE 20480
 
