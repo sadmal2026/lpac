@@ -179,6 +179,18 @@ static int pcsc_transmit_lowlevel(const struct pcsc_userdata *userdata, uint8_t 
     int ret;
     DWORD rx_len_merged;
 
+    uint8_t patched_tx[5];
+
+    const char *get_response_channel_0 = getenv("LPAC_APDU_PCSC_GET_RESPONSE_CHANNEL_0");
+
+    if (get_response_channel_0 != NULL && strcmp(get_response_channel_0, "true") == 0) {
+        if (tx_len == 5 && tx[1] == 0xC0) {
+            memcpy(patched_tx, tx, 5);
+            patched_tx[0] = 0x00;
+            tx = patched_tx;
+        }
+    }
+
     rx_len_merged = *rx_len;
     ret = SCardTransmit(userdata->hCard, SCARD_PCI_T0, tx, tx_len, NULL, rx, &rx_len_merged);
     if (ret != SCARD_S_SUCCESS) {
