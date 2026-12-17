@@ -8,9 +8,8 @@ MACHINE="$(uname -m)"
 export KERNEL MACHINE
 
 export WORKSPACE="${GITHUB_WORKSPACE:-$(pwd)}"
-export CURL_VERSION="8.20.0_5"
-export MINGW_CURL_WIN64_BLOB="https://curl.se/windows/dl-$CURL_VERSION/curl-$CURL_VERSION-win64-mingw.zip"
-export MINGW_CURL_WIN64A_BLOB="https://curl.se/windows/dl-$CURL_VERSION/curl-$CURL_VERSION-win64a-mingw.zip"
+export MINGW_CURL_WIN64_BLOB="https://curl.se/windows/latest.cgi?p=win64-mingw.zip"
+export MINGW_CURL_WIN64A_BLOB="https://curl.se/windows/latest.cgi?p=win64a-mingw.zip"
 
 case "$KERNEL" in
 Linux)
@@ -27,7 +26,7 @@ function download {
     URL="$1"
     SAVED_PATH="$(mktemp)"
     SAVED_DIR="$(mktemp -d)"
-    wget --no-verbose "$URL" -O "$SAVED_PATH"
+    wget --no-verbose "$URL" -O "$SAVED_PATH" || return 1
     case "$URL" in
     *.zip)
         unzip -q -d "$SAVED_DIR" "$SAVED_PATH"
