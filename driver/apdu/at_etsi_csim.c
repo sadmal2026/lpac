@@ -65,7 +65,7 @@ static int apdu_interface_transmit(struct euicc_ctx *ctx, uint8_t **rx, uint32_t
             }
         }
     }
-    
+
     at_emit_command(userdata, "AT+CSIM=%u,\"%s\"", tx_len * 2, encoded);
     if (at_expect(userdata, &response, "+CSIM: ") != 0 || response == NULL)
         goto err;
