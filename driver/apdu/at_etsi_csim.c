@@ -66,6 +66,15 @@ static int apdu_interface_transmit(struct euicc_ctx *ctx, uint8_t **rx, uint32_t
         }
     }
 
+    const char *get_response_channel_0 = getenv("LPAC_APDU_AT_GET_RESPONSE_CHANNEL_0");
+
+    if (get_response_channel_0 != NULL && strcmp(get_response_channel_0, "true") == 0) {
+        if (tx_len == 5 && tx[1] == 0xC0) {
+            encoded[0] = '0';
+            encoded[1] = '0';
+        }
+    }
+
     at_emit_command(userdata, "AT+CSIM=%u,\"%s\"", tx_len * 2, encoded);
     if (at_expect(userdata, &response, "+CSIM: ") != 0 || response == NULL)
         goto err;
