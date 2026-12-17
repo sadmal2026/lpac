@@ -56,6 +56,16 @@ static int apdu_interface_transmit(struct euicc_ctx *ctx, uint8_t **rx, uint32_t
     encoded = malloc(tx_len * 2 + 1);
     euicc_hexutil_bin2hex(encoded, tx_len * 2 + 1, tx, tx_len);
 
+    const char *uppercase = getenv("LPAC_APDU_AT_UPPERCASE");
+
+    if (uppercase != NULL && strcmp(uppercase, "true") == 0) {
+        for (uint32_t i = 0; i < tx_len * 2; i++) {
+            if (encoded[i] >= 'a' && encoded[i] <= 'f') {
+                encoded[i] -= 'a' - 'A';
+            }
+        }
+    }
+    
     at_emit_command(userdata, "AT+CSIM=%u,\"%s\"", tx_len * 2, encoded);
     if (at_expect(userdata, &response, "+CSIM: ") != 0 || response == NULL)
         goto err;
